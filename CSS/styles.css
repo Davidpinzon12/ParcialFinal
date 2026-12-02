@@ -1,0 +1,510 @@
+/* ── 1. Variables de diseño (tema claro por defecto) ── */
+/* Todas las medidas y colores se definen como variables CSS (custom properties).
+    Cambiar de tema solo requiere redefinir estas variables. */
+:root {
+  --bg: #f3f2ee;
+  --surface: #ffffff;
+  --surface-2: #f8f7f4;
+  --ink: #1f2328;
+  --ink-2: #3d434b;
+  --muted: #6b7079;
+  --line: #e3e1db;
+  --line-strong: #cfccc4;
+  --accent: #2c4a5a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6edf0;
+  --coin: #b8892b;
+  --hp: #3f7d63;
+  --hp-empty: #e4e7e3;
+
+  --sidebar-bg: #1b1f24;
+  --sidebar-ink: #c7cbd1;
+  --sidebar-muted: #7d848e;
+  --sidebar-hover: #252a31;
+
+  --st-registrada: #5b6b7d;
+  --st-en_revision: #a6741d;
+  --st-aprobada: #2f7a54;
+  --st-rechazada: #a33f3f;
+  --st-finalizada: #4b5190;
+  --st-activo: #2f7a54;
+  --st-inactivo: #8a8f98;
+
+  --ok: #2f7a54;
+  --err: #a33f3f;
+  --warn: #a6741d;
+  --info: #2c4a5a;
+
+  --font: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --pixel: "Silkscreen", "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius: 6px;
+  --shadow: 0 1px 2px rgba(20, 24, 28, .05), 0 4px 16px rgba(20, 24, 28, .04);
+  --shadow-lg: 0 12px 40px rgba(20, 24, 28, .18);
+  --sidebar-w: 248px;
+}
+
+/* ── 2. Tema oscuro ── */
+[data-theme="dark"] {
+  --bg: #14171b;
+  --surface: #1b1f25;
+  --surface-2: #20252c;
+  --ink: #e6e8eb;
+  --ink-2: #c4c8ce;
+  --muted: #8d939c;
+  --line: #2b3139;
+  --line-strong: #3a414a;
+  --accent: #8fb3c4;
+  --accent-ink: #11161a;
+  --accent-soft: #233039;
+  --hp-empty: #2a3038;
+  --sidebar-bg: #0f1215;
+  --sidebar-hover: #1a1e23;
+  --st-registrada: #95a5b8;
+  --st-en_revision: #d9a548;
+  --st-aprobada: #5fb589;
+  --st-rechazada: #d87474;
+  --st-finalizada: #9298dc;
+  --st-activo: #5fb589;
+  --st-inactivo: #9aa0a8;
+  --hp: #5fb589;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+
+/* ── 3. Modo arcade (easter egg: ↑ ↑ ↓ ↓ ← → ← → B A) ── */
+/* Paleta de fósforo verde de monitor CRT y líneas de barrido sutiles. */
+[data-theme="arcade"] {
+  --bg: #0b0f0c;
+  --surface: #101712;
+  --surface-2: #131c16;
+  --ink: #c8f5d3;
+  --ink-2: #a5e0b5;
+  --muted: #6c9c79;
+  --line: #1f3326;
+  --line-strong: #2c4a36;
+  --accent: #6fdc8c;
+  --accent-ink: #07130b;
+  --accent-soft: #15261b;
+  --coin: #f2c94c;
+  --hp: #6fdc8c;
+  --hp-empty: #1a2a20;
+  --sidebar-bg: #070a08;
+  --sidebar-ink: #9fe0b0;
+  --sidebar-muted: #5d8a69;
+  --sidebar-hover: #0f1912;
+  --st-registrada: #8fd3e8;
+  --st-en_revision: #f2c94c;
+  --st-aprobada: #6fdc8c;
+  --st-rechazada: #ff7a7a;
+  --st-finalizada: #b9a6ff;
+  --st-activo: #6fdc8c;
+  --st-inactivo: #6c9c79;
+  --shadow: 0 0 0 1px rgba(111, 220, 140, .08);
+}
+[data-theme="arcade"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+[data-theme="arcade"] .topbar__title,
+[data-theme="arcade"] .card__title { font-family: var(--pixel); font-weight: 400; letter-spacing: .02em; }
+
+/* ── 4. Base y tipografía ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { margin: 0; line-height: 1.25; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.pixel { font-family: var(--pixel); font-weight: 400; letter-spacing: .02em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Foco visible con borde punteado tipo "pixel": accesible y con estilo. */
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 2px; }
+
+/* Barra de desplazamiento cuadrada (detalle retro) */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border: 2px solid var(--bg); }
+
+/* ── 5. Íconos pixel-art ── */
+/* crispEdges evita el suavizado para que cada "pixel" se vea nítido. */
+.px-icon { display: inline-block; flex: none; shape-rendering: crispEdges; image-rendering: pixelated; vertical-align: middle; }
+
+/* ── 6. Botones ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 36px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink);
+  font-weight: 500; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+  transition: background .15s, border-color .15s, transform .05s;
+}
+.btn:hover { background: var(--surface-2); border-color: var(--muted); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn--primary:hover { background: var(--accent); filter: brightness(1.08); border-color: var(--accent); }
+.btn--danger { color: var(--err); border-color: color-mix(in srgb, var(--err) 40%, var(--line)); }
+.btn--ghost { background: transparent; border-color: transparent; }
+.btn--ghost:hover { background: var(--surface-2); border-color: var(--line); }
+.btn--sm { height: 30px; padding: 0 10px; font-size: 12.5px; }
+.btn--block { width: 100%; }
+.btn__cursor { font-size: 11px; opacity: 0; transform: translateX(-4px); transition: .15s; }
+.btn:hover .btn__cursor, .btn:focus-visible .btn__cursor { opacity: 1; transform: none; animation: blink 1s steps(2) infinite; }
+.icon-btn {
+  width: 34px; height: 34px; display: inline-grid; place-items: center;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); cursor: pointer; color: var(--ink-2);
+}
+.icon-btn:hover { border-color: var(--line-strong); }
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── 7. Formularios ── */
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+.field .req { color: var(--err); margin-left: 2px; }
+.input, .select, .textarea {
+  width: 100%; height: 38px; padding: 0 12px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink);
+  transition: border-color .15s, box-shadow .15s;
+}
+.textarea { height: auto; min-height: 84px; padding: 10px 12px; resize: vertical; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.input[readonly] { background: var(--surface-2); color: var(--muted); }
+.field--error .input, .field--error .select, .field--error .textarea { border-color: var(--err); }
+.field__error { font-size: 12px; color: var(--err); min-height: 0; }
+.field__hint { font-size: 12px; color: var(--muted); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.form-grid .col-2 { grid-column: span 2; }
+.input-group { position: relative; }
+.input-group .input { padding-right: 70px; }
+.input-group__btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; color: var(--muted); font-size: 12px; cursor: pointer; padding: 4px 6px;
+}
+
+/* ── 8. Alertas en línea ── */
+.alert { padding: 10px 12px; border-radius: var(--radius); border: 1px solid; font-size: 13px; display: flex; gap: 8px; align-items: flex-start; }
+.alert--error { color: var(--err); border-color: color-mix(in srgb, var(--err) 35%, transparent); background: color-mix(in srgb, var(--err) 7%, var(--surface)); }
+.alert--info { color: var(--info); border-color: color-mix(in srgb, var(--info) 30%, transparent); background: color-mix(in srgb, var(--info) 6%, var(--surface)); }
+.alert--warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); background: color-mix(in srgb, var(--warn) 7%, var(--surface)); }
+
+/* ── 9. Pantalla de inicio de sesión ── */
+.login { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.login__brand {
+  position: relative; overflow: hidden;
+  background: var(--sidebar-bg); color: var(--sidebar-ink);
+  padding: 48px 56px; display: flex; flex-direction: column; justify-content: space-between;
+}
+/* Cuadrícula de puntos muy tenue: evoca un mapa de niveles sin perder sobriedad. */
+.login__brand::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.login__brand > * { position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand__name { font-weight: 600; color: #fff; letter-spacing: .01em; }
+.brand__sub { font-size: 12px; color: var(--sidebar-muted); }
+.login__headline { max-width: 440px; }
+.login__headline h2 { color: #fff; font-size: 30px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 14px; }
+.login__headline p { color: var(--sidebar-muted); font-size: 15px; }
+.login__stats { display: flex; gap: 28px; margin-top: 28px; }
+.login__stats div { display: flex; flex-direction: column; gap: 2px; }
+.login__stats strong { font-family: var(--pixel); font-weight: 400; color: #fff; font-size: 18px; }
+.login__stats span { font-size: 12px; color: var(--sidebar-muted); }
+.login__foot { font-size: 12px; color: var(--sidebar-muted); display: flex; justify-content: space-between; }
+.login__panel { display: grid; place-items: center; padding: 40px 24px; background: var(--surface); }
+.login__form { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 18px; }
+.login__form h1 { font-size: 24px; }
+.press-start { text-align: center; font-family: var(--pixel); font-size: 10.5px; color: var(--muted); letter-spacing: .06em; }
+.press-start span { animation: blink 1.4s steps(2) infinite; }
+kbd {
+  font-family: var(--mono); font-size: 11px; padding: 1px 6px;
+  border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 4px; background: var(--surface-2);
+}
+
+/* ── 10. Estructura del panel (sidebar + contenido) ── */
+.layout { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); min-height: 100vh; }
+.sidebar {
+  position: sticky; top: 0; height: 100vh;
+  background: var(--sidebar-bg); color: var(--sidebar-ink);
+  display: flex; flex-direction: column; padding: 20px 14px; gap: 22px; z-index: 40;
+}
+.sidebar__brand { padding: 4px 8px 0; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav__label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--sidebar-muted); padding: 0 12px 6px; }
+.nav__item {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px 9px 24px; border-radius: var(--radius);
+  color: var(--sidebar-ink); text-decoration: none; font-weight: 500;
+}
+.nav__item:hover { background: var(--sidebar-hover); color: #fff; }
+.nav__item.is-active { background: var(--sidebar-hover); color: #fff; }
+/* Cursor de selección estilo menú de RPG: aparece al pasar el mouse y queda
+    parpadeando en la opción activa. */
+.nav__item::before {
+  content: ""; position: absolute; left: 8px; top: 50%; width: 6px; height: 10px; margin-top: -5px;
+  background: var(--coin); opacity: 0;
+  clip-path: polygon(0 0, 33% 0, 33% 10%, 66% 10%, 66% 30%, 100% 30%, 100% 70%, 66% 70%, 66% 90%, 33% 90%, 33% 100%, 0 100%);
+}
+.nav__item:hover::before { opacity: .55; }
+.nav__item.is-active::before { opacity: 1; animation: blink 1.2s steps(2) infinite; }
+.sidebar__footer { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+.user-chip { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #2a3038; border-radius: var(--radius); }
+.user-chip strong { display: block; color: #fff; font-size: 13px; font-weight: 500; }
+.user-chip small { color: var(--sidebar-muted); font-size: 11.5px; }
+.avatar {
+  position: relative; width: 34px; height: 34px; flex: none; display: grid; place-items: center;
+  background: #2c3440; color: #fff; font-weight: 600; font-size: 12px; border-radius: 4px;
+}
+/* Etiqueta "P1" (jugador 1) junto a las iniciales del usuario. */
+.avatar__tag {
+  position: absolute; right: -6px; bottom: -6px; font-family: var(--pixel); font-size: 8px; line-height: 1;
+  padding: 2px 3px; background: var(--coin); color: #1b1f24;
+}
+.sidebar .btn--ghost { color: var(--sidebar-ink); justify-content: flex-start; }
+.sidebar .btn--ghost:hover { background: var(--sidebar-hover); border-color: transparent; color: #fff; }
+
+.main { min-width: 0; display: flex; flex-direction: column; }
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 14px; padding: 16px 32px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar__menu { display: none; }
+.topbar__eyebrow { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.topbar__title { font-size: 20px; }
+.topbar__actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+/* Indicadores de conexión de los 4 microservicios (como "vidas" de un juego). */
+.services { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.services__dots { display: flex; gap: 3px; }
+.services__dot { width: 8px; height: 8px; background: var(--line-strong); }
+.services__dot.is-up { background: var(--ok); }
+.services__dot.is-down { background: var(--err); }
+.view { padding: 28px 32px 48px; outline: none; display: flex; flex-direction: column; gap: 20px; }
+
+/* ── 11. Tarjetas y encabezados de sección ── */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.card__title { font-size: 15px; }
+.card__sub { font-size: 12.5px; color: var(--muted); }
+.card__body { padding: 20px; }
+.card__body--flush { padding: 0; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.grid-aside { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+
+/* ── 12. Indicadores del panel general (KPI) ── */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.kpi__label { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+/* Los números usan la fuente pixel "Silkscreen", como un marcador de puntaje. */
+.kpi__value { font-family: var(--pixel); font-size: 30px; line-height: 1; color: var(--ink); }
+.kpi__foot { font-size: 12px; color: var(--muted); }
+
+/* ── 13. Barra de filtros ── */
+.toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.toolbar .field { width: 170px; }
+.toolbar .field--wide { width: 230px; }
+.toolbar__actions { display: flex; gap: 8px; margin-left: auto; }
+
+/* ── 14. Tablas de datos ── */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.table th {
+  text-align: left; font-weight: 500; font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); padding: 11px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.table td { padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.table tbody tr { transition: background .12s; }
+.table tbody tr:hover { background: var(--surface-2); }
+/* Al pasar el mouse por una fila aparece el cursor "▶" de selección. */
+.table tbody tr td:first-child { position: relative; }
+.table tbody tr:hover td:first-child::before {
+  content: ""; position: absolute; left: 5px; top: 50%; width: 5px; height: 9px; margin-top: -4.5px; background: var(--coin);
+  clip-path: polygon(0 0, 40% 0, 40% 20%, 70% 20%, 70% 40%, 100% 40%, 100% 60%, 70% 60%, 70% 80%, 40% 80%, 40% 100%, 0 100%);
+}
+.cell-main { font-weight: 500; }
+.cell-sub { font-size: 12px; color: var(--muted); }
+.actions { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.table-foot { padding: 10px 16px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); display: flex; justify-content: space-between; }
+
+/* ── 15. Insignias de estado ── */
+/* Esquinas recortadas en escalón (clip-path) que recuerdan un sprite pixelado. */
+.badge {
+  --c: var(--muted);
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px;
+  font-size: 11.5px; font-weight: 600; letter-spacing: .02em; white-space: nowrap;
+  color: var(--c); background: color-mix(in srgb, var(--c) 11%, transparent);
+  clip-path: polygon(0 2px, 2px 2px, 2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px));
+}
+.badge::before { content: ""; width: 6px; height: 6px; background: var(--c); }
+.badge--registrada { --c: var(--st-registrada); }
+.badge--en_revision { --c: var(--st-en_revision); }
+.badge--aprobada { --c: var(--st-aprobada); }
+.badge--rechazada { --c: var(--st-rechazada); }
+.badge--finalizada { --c: var(--st-finalizada); }
+.badge--activo { --c: var(--st-activo); }
+.badge--inactivo { --c: var(--st-inactivo); }
+
+/* ── 16. Barra de días tipo "HP" ── */
+/* Segmentos que se llenan según los días transcurridos de la incapacidad. */
+.hp { display: inline-flex; align-items: center; gap: 8px; }
+.hp__bar { display: inline-grid; grid-auto-flow: column; gap: 2px; padding: 2px; border: 1px solid var(--line-strong); background: var(--surface); }
+.hp__seg { width: 5px; height: 8px; background: var(--hp-empty); }
+.hp__seg.is-on { background: var(--hp); }
+.hp__label { font-family: var(--pixel); font-size: 11px; color: var(--ink-2); white-space: nowrap; }
+.hp--lg .hp__seg { width: 12px; height: 12px; }
+.hp--lg .hp__label { font-size: 13px; }
+
+/* ── 17. Distribución por estado (barras horizontales) ── */
+.dist { display: flex; flex-direction: column; gap: 12px; }
+.dist__row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 36px; gap: 12px; align-items: center; font-size: 13px; }
+.dist__track { height: 10px; background: var(--hp-empty); }
+.dist__track, .dist__fill { display: block; }
+.dist__fill { height: 100%;background: var(--c, var(--accent)); transition: width .6s steps(12); }
+.dist__num { font-family: var(--pixel); font-size: 12px; text-align: right; }
+
+/* ── 18. Ruta de estados (stepper) ── */
+/* Inspirado en un mapa de niveles: cada estado es un nodo cuadrado y el estado
+    actual muestra un cursor parpadeante. */
+.route { display: flex; align-items: flex-start; padding: 6px 4px 2px; }
+.route__step { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; text-align: center; font-size: 12px; color: var(--muted); }
+.route__step::after { content: ""; position: absolute; top: 7px; left: calc(50% + 12px); right: calc(-50% + 12px); height: 2px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 8px); }
+.route__step:last-child::after { display: none; }
+.route__node { width: 16px; height: 16px; border: 2px solid var(--line-strong); background: var(--surface); }
+.route__step.is-done { color: var(--ink-2); }
+.route__step.is-done .route__node { background: var(--hp); border-color: var(--hp); }
+.route__step.is-done::after { background: var(--hp); }
+.route__step.is-current { color: var(--ink); font-weight: 600; }
+.route__step.is-current .route__node { background: var(--coin); border-color: var(--coin); box-shadow: 0 0 0 3px color-mix(in srgb, var(--coin) 25%, transparent); animation: blink 1.4s steps(2) infinite; }
+.route__step.is-bad .route__node { background: var(--st-rechazada); border-color: var(--st-rechazada); animation: none; box-shadow: none; }
+
+/* ── 19. Línea de tiempo del historial ── */
+.timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.timeline__item { position: relative; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px; padding-bottom: 22px; }
+.timeline__item::before { content: ""; position: absolute; left: 10px; top: 18px; bottom: 0; width: 2px; background: var(--line); }
+.timeline__item:last-child::before { display: none; }
+/* Nodo en forma de rombo pixelado, como un "punto de guardado". */
+.timeline__node { width: 22px; height: 22px; display: grid; place-items: center; }
+.timeline__node i { width: 10px; height: 10px; background: var(--c, var(--muted)); transform: rotate(45deg); }
+.timeline__item:last-child .timeline__node i { animation: blink 1.6s steps(2) infinite; }
+.timeline__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; }
+.timeline__date { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.timeline__who { font-size: 12px; color: var(--muted); }
+.timeline__text { color: var(--ink-2); }
+.timeline__change { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* ── 20. Lista de definición (detalles) ── */
+.details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin: 0; }
+.details div { min-width: 0; }
+.details dt { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.details dd { margin: 0; overflow-wrap: anywhere; }
+.details .col-2 { grid-column: span 2; }
+
+/* ── 21. Estado vacío y carga ── */
+.empty { padding: 44px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--muted); text-align: center; }
+.empty .px-icon { color: var(--line-strong); }
+.empty strong { color: var(--ink-2); font-weight: 500; }
+.loader { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 40px; color: var(--muted); font-size: 12px; }
+/* Tres bloques que "saltan" con animación por pasos (steps), como un sprite. */
+.loader__blocks { display: flex; gap: 4px; }
+.loader__blocks i { width: 8px; height: 8px; background: var(--accent); animation: hop .9s steps(3) infinite; }
+.loader__blocks i:nth-child(2) { animation-delay: .15s; }
+.loader__blocks i:nth-child(3) { animation-delay: .3s; }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* ── 22. Ventana modal ── */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px;
+  background: rgba(15, 18, 22, .45); animation: fade .15s ease;
+}
+.modal { width: 100%; max-width: 640px; max-height: calc(100vh - 40px); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-lg); animation: pop .18s ease; }
+.modal--sm { max-width: 440px; }
+.modal__head { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+.modal__title { font-size: 16px; }
+.modal__body { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.modal__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--line); background: var(--surface-2); border-radius: 0 0 10px 10px; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+
+/* ── 23. Notificaciones (toasts) ── */
+/* Se ubican arriba a la derecha para no tapar los botones de los formularios. */
+.toasts { position: fixed; right: 20px; top: 16px; z-index: 200; display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 40px)); }
+.toast {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start;
+  padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--info));
+  border-radius: var(--radius); box-shadow: var(--shadow-lg); animation: slide .2s ease;
+}
+.toast--success { --c: var(--ok); }
+.toast--error { --c: var(--err); }
+.toast--warn { --c: var(--warn); }
+.toast__icon { color: var(--c); padding-top: 2px; }
+.toast__title { font-weight: 600; font-size: 13px; }
+.toast__msg { font-size: 13px; color: var(--ink-2); }
+.toast__close { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }
+.toast.is-leaving { opacity: 0; transform: translateX(12px); transition: .2s; }
+@keyframes slide { from { opacity: 0; transform: translateX(16px); } }
+
+/* ── 24. Utilidades varias ── */
+.stack { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.count { font-family: var(--pixel); font-size: 11px; color: var(--muted); }
+.divider { height: 1px; background: var(--line); margin: 4px 0; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+
+/* ── 25. Diseño adaptable (tablets y celulares) ── */
+@media (max-width: 1100px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-aside, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .login { grid-template-columns: minmax(0, 1fr); }
+  .login__brand { padding: 28px 24px; min-height: auto; }
+  .login__headline h2 { font-size: 22px; }
+  .login__stats, .login__foot { display: none; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .sidebar { position: fixed; left: 0; top: 0; width: var(--sidebar-w); transform: translateX(-100%); transition: transform .2s; }
+  .sidebar.is-open { transform: none; box-shadow: var(--shadow-lg); }
+  .topbar { padding: 12px 16px; }
+  .topbar__menu { display: inline-grid; }
+  .services__text { display: none; }
+  .view { padding: 18px 16px 40px; }
+  .toolbar .field, .toolbar .field--wide { width: 100%; }
+  .toolbar__actions { margin-left: 0; width: 100%; flex-wrap: wrap; }
+  .toolbar__actions .btn--primary { flex: 1 1 100%; }
+  .form-grid, .details { grid-template-columns: minmax(0, 1fr); }
+  .form-grid .col-2, .details .col-2 { grid-column: auto; }
+}
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Respeta la preferencia del sistema de reducir animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

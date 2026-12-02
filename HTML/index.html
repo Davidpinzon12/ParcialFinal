@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- ── Página de inicio de sesión ── -->
+<!-- Primera pantalla del sistema. Contiene el formulario de acceso (usuario o
+      correo + contraseña) y un panel de marca. Toda la lógica está en
+      js/pages/login.js, que consume el endpoint POST /auth/login de ms-auth. -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · Gestión de Incapacidades</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- ── Tipografías: IBM Plex (formal) y Silkscreen (acentos pixel) ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="login">
+    <!-- ── Panel de marca (izquierda) ── -->
+    <section class="login__brand" aria-hidden="true">
+      <div class="brand" id="brandSlot"></div>
+      <div class="login__headline">
+        <h2>Gestión de incapacidades médicas</h2>
+        <p>Registro, control de estados y trazabilidad administrativa de las incapacidades del personal, en un solo lugar.</p>
+        <div class="login__stats">
+          <div><strong>04</strong><span>Microservicios</span></div>
+          <div><strong>05</strong><span>Estados de control</span></div>
+          <div><strong>100%</strong><span>Trazabilidad</span></div>
+        </div>
+      </div>
+      <div class="login__foot"><span>Corporate Solutions</span><span class="pixel">v1.0</span></div>
+    </section>
+
+    <!-- ── Formulario de acceso (derecha) ── -->
+    <section class="login__panel">
+      <form id="loginForm" class="login__form" novalidate>
+        <div class="stack">
+          <h1>Iniciar sesión</h1>
+          <p class="muted">Ingrese con su usuario o correo corporativo.</p>
+        </div>
+
+        <div id="loginAlert" class="alert alert--error" role="alert" hidden></div>
+
+        <div class="field" data-field="usuario">
+          <label for="usuario">Usuario o correo</label>
+          <input class="input" id="usuario" name="usuario" type="text" autocomplete="username" placeholder="usuario o correo@empresa.com" autofocus>
+          <small class="field__error"></small>
+        </div>
+
+        <div class="field" data-field="contrasena">
+          <label for="contrasena">Contraseña</label>
+          <div class="input-group">
+            <input class="input" id="contrasena" name="contrasena" type="password" autocomplete="current-password" placeholder="••••••••">
+            <button class="input-group__btn" type="button" id="togglePass">Mostrar</button>
+          </div>
+          <small class="field__error"></small>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit" id="btnLogin">
+          <span>Ingresar</span><span class="btn__cursor">▶</span>
+        </button>
+
+        <!-- Detalle de videojuego: el clásico "PRESS START" adaptado y parpadeando. -->
+        <p class="press-start"><span>Pulse</span> <kbd>Enter</kbd> <span>para continuar</span></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- ── Lógica de la página (módulo ES) ── -->
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>
