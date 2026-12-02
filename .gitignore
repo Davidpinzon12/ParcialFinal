@@ -1,0 +1,10 @@
+--------------------------------------------------------------------------------------------
+# ── Archivos excluidos del repositorio ──
+# El enunciado exige NO subir la carpeta vendor ni composer.lock.
+# vendor/ se regenera con "composer install"; .env contiene credenciales locales.
+/vendor/
+composer.lock
+.env
+.idea/
+.vscode/
+*.log
