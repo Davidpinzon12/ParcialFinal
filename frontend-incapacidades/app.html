@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- ── Panel principal de la aplicación (SPA) ── -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel · Gestión de Incapacidades</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="layout">
+    <!-- ── Barra lateral de navegación ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand"><div class="brand" id="brandSlot"></div></div>
+
+      <nav class="nav" id="nav" aria-label="Módulos">
+        <p class="nav__label">Módulos</p>
+        <a class="nav__item" href="#/inicio" data-route="inicio" data-icon="inicio">Panel general</a>
+        <a class="nav__item" href="#/empleados" data-route="empleados" data-icon="empleados">Empleados</a>
+        <a class="nav__item" href="#/incapacidades" data-route="incapacidades" data-icon="incapacidades">Incapacidades</a>
+        <a class="nav__item" href="#/seguimiento" data-route="seguimiento" data-icon="seguimiento">Seguimiento</a>
+      </nav>
+
+      <!-- ── Usuario en sesión y cierre de sesión ── -->
+      <div class="sidebar__footer">
+        <div class="user-chip">
+          <span class="avatar" id="userAvatar">--<span class="avatar__tag">P1</span></span>
+          <div><strong id="userName">Usuario</strong><small id="userRole">Rol</small></div>
+        </div>
+        <button class="btn btn--ghost btn--block" id="btnLogout" type="button" data-icon="salir">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- ── Contenido principal ── -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn topbar__menu" id="btnMenu" type="button" aria-label="Abrir menú">☰</button>
+        <div>
+          <p class="topbar__eyebrow" id="viewEyebrow">Corporate Solutions</p>
+          <h1 class="topbar__title" id="viewTitle">Panel general</h1>
+        </div>
+        <div class="topbar__actions">
+          <div class="services" id="services" title="Estado de los microservicios">
+            <span class="services__text">Servicios</span>
+            <span class="services__dots" id="servicesDots"></span>
+          </div>
+          <button class="icon-btn" id="btnTheme" type="button" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">◐</button>
+        </div>
+      </header>
+
+      <!-- ── Contenedor donde se renderiza cada módulo ── -->
+      <main id="view" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/pages/app.js"></script>
+</body>
+</html>
